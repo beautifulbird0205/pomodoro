@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #12151C;
+    --card-bg: #12151C;
+    --ink: #F4F2EC;
+    --sub: #5C6273;
+    --accent: #F0B429;
+    --sat-color: #5AA9F2;
+    --sun-color: #F2665F;
+    --line: #262A2F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Noto Sans CJK JP", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    width: 690px;
+    height: 975px;
+  }
+  .stage {
+    width: 690px;
+    height: 975px;
+    background:
+      radial-gradient(circle at 92% 2%, rgba(240, 180, 41, 0.15), transparent 26%),
+      var(--card-bg);
+    color: var(--ink);
+    border-radius: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-area {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 87px;
+    padding: 0 60px;
+  }
+  .quote-text {
+    font-size: 23px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .quote-author {
+    font-size: 14px;
+    color: var(--sub);
+    margin-top: 6px;
+  }
+  .hero {
+    width: 100%;
+    padding-left: 160px;
+    margin-top: 69px;
+  }
+  .ym-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .ym-year {
+    font-family: "Inter", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+  .ym-month {
+    font-family: "Noto Sans CJK JP", sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .ym-month-en {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--sub);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: 4px;
+  }
+  .day-row {
+    display: flex;
+    align-items: flex-end;
+    margin-top: 21px;
+  }
+  .day-num {
+    font-family: "Inter", sans-serif;
+    font-size: 163px;
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -2px;
+  }
+  .weekday-kanji {
+    font-family: "Noto Sans CJK JP", sans-serif;
+    font-size: 142px;
+    font-weight: 900;
+    line-height: 0.85;
+    margin-left: 14px;
+  }
+  .weekday-en {
+    width: 100%;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 14px;
+    color: var(--accent);
+  }
+  .underline-bar {
+    width: 82px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    margin: 12px auto 0 auto;
+  }
+  .ink { color: var(--ink); }
+  .sat { color: var(--sat-color); }
+  .sun { color: var(--sun-color); }
+  .holiday { color: var(--sun-color); }
+  .holiday-tag {
+    width: 100%;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--sun-color);
+    margin-top: 12px;
+  }
+  .stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 48px;
+    margin-top: 40px;
+  }
+  .stat {
+    text-align: center;
+    border-left: 1px solid var(--line);
+  }
+  .stat:first-child {
+    border-left: none;
+  }
+  .stat-label {
+    font-size: 15px;
+    color: var(--sub);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: "Noto Sans CJK JP", "Inter", sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .stat-value.accent {
+    color: var(--accent);
+  }
+  .history {
+    width: 100%;
+    padding: 0 48px;
+    margin-top: 34px;
+  }
+  .history-title {
+    font-size: 16px;
+    color: var(--sub);
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+  }
+  .history-item {
+    display: flex;
+    gap: 18px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .history-item:last-child {
+    border-bottom: none;
+  }
+  .history-year {
+    font-family: "Inter", sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--accent);
+    min-width: 54px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="quote-area">
+      <div class="quote-text">{{QUOTE_TEXT}}</div>
+      {{QUOTE_AUTHOR_HTML}}
+    </div>
+    <div class="hero">
+      <div class="ym-row">
+        <div class="ym-year">{{YEAR}}</div>
+        <div class="ym-month">{{MONTH}}月</div>
+        <div class="ym-month-en">{{MONTH_EN}}</div>
+      </div>
+      <div class="day-row">
+        <div class="day-num {{WEEKDAY_CLASS_OR_INK}}">{{DAY}}</div>
+        <div class="weekday-kanji {{WEEKDAY_CLASS_OR_INK}}">{{WEEKDAY_JP}}</div>
+      </div>
+    </div>
+    <div class="weekday-en {{WEEKDAY_EN_CLASS}}">{{WEEKDAY_EN}}</div>
+    <div class="underline-bar"></div>
+    {{HOLIDAY_TAG}}
+    <div class="stats">
+      <div class="stat"><div class="stat-label">週</div><div class="stat-value">第{{WEEK_NO}}週</div></div>
+      <div class="stat"><div class="stat-label">今年残り</div><div class="stat-value">あと{{DAYS_LEFT}}日</div></div>
+      <div class="stat"><div class="stat-label">節気</div><div class="stat-value">{{SEKKI}}</div></div>
+      <div class="stat"><div class="stat-label">六曜</div><div class="stat-value accent">{{ROKUYO}}</div></div>
+    </div>
+    <div class="history">
+      <div class="history-title">今日の出来事</div>
+      {{HISTORY_ITEMS}}
+    </div>
+  </div>
+</body>
+</html>
