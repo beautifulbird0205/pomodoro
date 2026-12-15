@@ -88,11 +88,14 @@ python3 -I tools/compare_reference.py   # side-by-sides → /tmp/datecard-compar
 ```
 
 and looking at the side-by-sides. Mean diff should stay ≈2.3–2.6 per date
-with diff bands only at text edges. If a change makes any date worse, the
+with diff bands only at text edges, and
+`tools/ink_weight.py` should show every element within about ±2% stroke weight. If a change makes any date worse, the
 change is wrong. Key facts that were previously gotten wrong:
 
 - Font is Noto Sans JP (variable) everywhere — not Inter, not Noto Sans CJK.
-  Day numerals weight 850, kanji 800, other bold text 700, history text 400.
+  Weights (variable font): day numerals 850, kanji 800, year 815, month 800,
+  DECEMBER 800, quote 600 italic, stat labels 600, stat values 660,
+  history years 740, history text 400.
 - Quote is *italic*, `#E3E1DD`, centered. Year is `#C98A3A` (not white),
   month `#F0B429`, "DECEMBER" `#5C6273`, history text `#DDDCD7`.
 - Row 1 (year / 月 / EN month) and row 2 (day + kanji) are each **centered**

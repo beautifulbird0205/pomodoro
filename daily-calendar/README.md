@@ -51,7 +51,8 @@ python3 -I tools/compare_reference.py   # side-by-sides in /tmp/datecard-compare
 ```
 
 Current template result: mean pixel diff ≈2.3–2.6 for every date, every
-element within ±1–3 px of the reference (1380 px wide), colors exact.
+element within ±1–3 px of the reference (1380 px wide), colors exact,
+stroke weight within ±1% (`tools/ink_weight.py`).
 If a change makes any date worse, it is wrong — the references win.
 
 ## Design spec (measured from the reference PNGs, 2026-12-15)
@@ -65,10 +66,10 @@ inside `.card`, so positions do not drift with content.
   `linear-gradient(164deg,#232A38 0%,#12151C 63%)` plus gold glow
   `radial-gradient(circle 210px at 640px 33.5px, rgba(240,180,41,.22), transparent)`.
 - Font: Noto Sans JP (variable) everywhere.
-- Quote: centered, 20.1px, weight 500, **italic**, `#E3E1DD`, top 118.5px.
-- Row 1 (centered as a group, baseline-aligned): year 28px/700 `#C98A3A`
+- Quote: centered, 20.1px, weight 600, **italic**, `#E3E1DD`, top 118.5px.
+- Row 1 (centered as a group, baseline-aligned): year 28px/815 `#C98A3A`
   letter-spacing 2.1px; month 55.6px/800 `#F0B429` (margin-left 14.5px);
-  EN month 18.3px/700 `#5C6273` letter-spacing 5.6px (margin-left 16.5px).
+  EN month 18.3px/800 `#5C6273` letter-spacing 5.6px (margin-left 16.5px).
 - Row 2 (centered as a group): day number 191.6px/850 `#F4F2EC`,
   letter-spacing −5.25px, **always ink-white**; weekday kanji 168px/800
   (ink; Sat `#5AA9F2`; Sun/holiday `#F2665F`), margin-left 6px.
@@ -77,10 +78,10 @@ inside `.card`, so positions do not drift with content.
   blue Sat, red Sun/holiday.
 - Gold bar: 84×6, radius 3, centered, top 556.5px, always `#F0B429`.
 - Stats: top 598.5px, height 103.5px, x 48→642, 1.5px `#262A2F` lines
-  (top, bottom, 3 vertical dividers). Labels 15px/700 `#5C6273`
-  ("週 / 今年残り / 節気 / 六曜"); values 23px/700 ink, 六曜 value gold.
+  (top, bottom, 3 vertical dividers). Labels 15px/600 `#5C6273`
+  ("週 / 今年残り / 節気 / 六曜"); values 23px/660 ink, 六曜 value gold.
 - History: title "今日の出来事" 16.5px/700 `#5C6273` letter-spacing 3.8px at
-  top 733.5px; rows 66px pitch: year 20.5px/700 gold (90px column), text
+  top 733.5px; rows 66px pitch: year 20.5px/740 gold (90px column), text
   19.9px/400 `#DDDCD7`; 1.5px divider between rows only.
 
 ## Updating the daily trigger
