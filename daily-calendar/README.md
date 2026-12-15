@@ -15,18 +15,15 @@ today.png, rendered.html, quote.json, history.json).
 ```bash
 cd /home/user/pomodoro/daily-calendar
 npm install
-apt-get update && apt-get install -y libimage-exiftool-perl fonts-noto-cjk fonts-noto-cjk-extra
+apt-get update && apt-get install -y libimage-exiftool-perl
 ```
 
-`fonts-noto-cjk-extra` is required — it provides "Noto Sans CJK JP Black",
-which the big date numeral/kanji and several accent labels depend on for
-the correct bold weight. Without it, Japanese text silently falls back to a
-much thinner face and the card looks visibly "off".
-
-`Inter` (used for Latin digits/letters: year, big day number, EN weekday
-caption, EN month name, history years) is pre-installed in this
-environment's base image. If it's ever missing, `fc-list | grep -i inter`
-will show nothing — install via the distro's fonts-inter package if needed.
+Fonts are **bundled in the repo** (`fonts/nsjp-var/`): Google Fonts' variable
+*Noto Sans JP* (wght 100–900, 124 unicode-range woff2 subsets, SIL OFL 1.1,
+loaded via `fonts/nsjp-var/nsjp.css`). No system font install is needed, and
+nothing depends on Inter or Noto Sans CJK any more. Do not swap the font:
+the reference cards were rendered with exactly this face (the "1" with a
+foot serif, the variable-weight 850 numerals).
 
 ## Running it
 
@@ -37,62 +34,54 @@ node daily-calendar.js history.json today.png
 
 - Reads `quote.json` (`{"text": "...", "author": "..."}`, author may be `""`)
   and `history.json` (`[{"year": 1234, "text": "..."}, ...]`, exactly 3
-  items) from the current directory. Write fresh ones before each run —
-  see the daily routine prompt for how facts/quotes are picked.
+  items) from the current directory. Write fresh ones before each run.
 - Date is always derived from `Date.now() + 9h` (JST), read with UTC
-  getters — never trust local Date getters, since the container clock is
-  UTC. Override with `TARGET_DATE=YYYY-MM-DD` env var for testing/backfill.
-- Japanese public holidays are detected automatically via
-  `@holiday-jp/holiday_jp` — no manual handling needed.
-- Output `today.png` is stamped (EXIF + file mtime) to JST 04:30:00 of the
-  card's date.
+  getters. Override with `TARGET_DATE=YYYY-MM-DD` for testing/backfill.
+- Japanese public holidays via `@holiday-jp/holiday_jp`.
+- Output is stamped (EXIF + mtime) to JST 04:30:00 of the card's date.
 
-## Design spec (reverse-engineered by pixel-measuring 5 reference cards
-   on 2026-12-15 — do not casually "fix" these, they were measured, not guessed)
+## Verifying against the reference cards (do this after ANY template change)
 
-- Canvas: Playwright viewport **690×975 CSS px, deviceScaleFactor 2** →
-  final PNG is exactly **1380×1950**. This exact ratio (and these exact
-  final pixel dimensions) matched 5 independently-provided reference
-  screenshots, so treat it as fixed.
-- Colors (hex, measured from reference pixels):
-  - background: `#12151C`
-  - ink (default text/big digits): `#F4F2EC`
-  - sub (labels, "DECEMBER" caption, divider-adjacent gray text): `#5C6273`
-  - accent (gold): `#F0B429`
-  - Saturday: `#5AA9F2`　/ Sunday & holiday: `#F2665F`
-  - divider lines: `#262A2F`
-  - subtle warm glow: `radial-gradient(circle at 92% 2%, rgba(240,180,41,0.15), transparent 26%)` top-right corner only — keep it subtle, an earlier too-strong version visibly washed out the top of the card.
-- Layout quirks that are easy to get wrong:
-  - The quote line sits in a **fixed-height box** (90px) at the top so a
-    longer/shorter quote never shifts anything below it.
-  - The "2026 / 12月 / DECEMBER" row and the big day-number row share an
-    unusually large **left indent (160px)** — noticeably more than the
-    48px side padding used by the stats row and history list. This was
-    confirmed across all 5 reference samples regardless of digit content,
-    so it's intentional, not a measurement artifact.
-  - The big day number and weekday kanji are **left-aligned** as a group
-    (not centered) — confirmed because the left edge stayed constant
-    across different day/kanji widths while the right edge varied.
-  - Weekday kanji needs to be rendered noticeably **larger** than the day
-    number (`weekday-kanji` 142px vs `day-num` 163px) because Noto Sans
-    CJK glyphs fill much more of their em-box than Inter's Latin digits do
-    — same visual weight needs a smaller font-size for Latin, larger for
-    CJK. Don't naively match font-size to font-size.
-  - The small EN weekday caption (`TUE`/`WED`/etc.) and its underline bar
-    are **centered on the full card width**, not aligned to the big
-    digit's own bounding box.
-  - EN weekday caption color: **gold by default**, blue on Saturday, red on
-    Sunday/holiday. The underline bar underneath it is **always gold**,
-    regardless of day type (confirmed on both a Saturday and Sunday
-    reference sample — only the kanji and caption change color, the bar
-    never does).
-  - Day number itself is always ink-white; only the weekday kanji (and the
-    EN caption/holiday tag) take the sun/sat color.
-  - Stats row: 4 equal columns with vertical divider lines, spanning the
-    same 48px side padding as the history list below it. Label "週" (not
-    "週番号"), "今年残り" value is phrased "あと{N}日" (not just "{N}日").
-  - History items: divider line **between** items only — no divider above
-    the first item or below the last one.
+`reference/2026-12-11.png` … `2026-12-15.png` are the user's own approved
+cards (Fri, Sat, Sun, Mon, Tue); `reference/cases.json` holds their exact
+quote/history content.
+
+```bash
+python3 -I tools/compare_reference.py   # side-by-sides in /tmp/datecard-compare/
+```
+
+Current template result: mean pixel diff ≈2.3–2.6 for every date, every
+element within ±1–3 px of the reference (1380 px wide), colors exact.
+If a change makes any date worse, it is wrong — the references win.
+
+## Design spec (measured from the reference PNGs, 2026-12-15)
+
+All numbers are CSS px (final PNG = ×2). Everything is absolutely positioned
+inside `.card`, so positions do not drift with content.
+
+- Canvas 690×975, DSF 2 → 1380×1950. Page behind the card:
+  `linear-gradient(180deg,#0E1016,#090B0E)`. Card: inset 1.5px top/bottom,
+  full width, radius 44px, background
+  `linear-gradient(164deg,#232A38 0%,#12151C 63%)` plus gold glow
+  `radial-gradient(circle 210px at 640px 33.5px, rgba(240,180,41,.22), transparent)`.
+- Font: Noto Sans JP (variable) everywhere.
+- Quote: centered, 20.1px, weight 500, **italic**, `#E3E1DD`, top 118.5px.
+- Row 1 (centered as a group, baseline-aligned): year 28px/700 `#C98A3A`
+  letter-spacing 2.1px; month 55.6px/800 `#F0B429` (margin-left 14.5px);
+  EN month 18.3px/700 `#5C6273` letter-spacing 5.6px (margin-left 16.5px).
+- Row 2 (centered as a group): day number 191.6px/850 `#F4F2EC`,
+  letter-spacing −5.25px, **always ink-white**; weekday kanji 168px/800
+  (ink; Sat `#5AA9F2`; Sun/holiday `#F2665F`), margin-left 6px.
+- EN weekday (`TUE`): uppercase 15px/700, letter-spacing 3.3px,
+  **left-aligned under the kanji box** (not centered), gold by default,
+  blue Sat, red Sun/holiday.
+- Gold bar: 84×6, radius 3, centered, top 556.5px, always `#F0B429`.
+- Stats: top 598.5px, height 103.5px, x 48→642, 1.5px `#262A2F` lines
+  (top, bottom, 3 vertical dividers). Labels 15px/700 `#5C6273`
+  ("週 / 今年残り / 節気 / 六曜"); values 23px/700 ink, 六曜 value gold.
+- History: title "今日の出来事" 16.5px/700 `#5C6273` letter-spacing 3.8px at
+  top 733.5px; rows 66px pitch: year 20.5px/700 gold (90px column), text
+  19.9px/400 `#DDDCD7`; 1.5px divider between rows only.
 
 ## Updating the daily trigger
 

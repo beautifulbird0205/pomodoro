@@ -26,19 +26,13 @@ skill's bundled copy to match.
 ```bash
 cd <this skill's scripts/ dir, or the repo's daily-calendar/ dir>
 npm install
-apt-get update && apt-get install -y libimage-exiftool-perl fonts-noto-cjk fonts-noto-cjk-extra
+apt-get update && apt-get install -y libimage-exiftool-perl
 ```
 
-`fonts-noto-cjk-extra` is required for the correct bold weight — it
-provides "Noto Sans CJK JP Black". Without it, Japanese text silently
-falls back to a much thinner face. `exiftool` stamps the output PNG's
-EXIF/mtime to the card's date. `Inter` (used for the big day number, year,
-EN weekday caption, EN month name, history years) is normally preinstalled
-in this environment's base image — check `fc-list | grep -i inter` if
-Latin text looks wrong.
-
-Check both are present before running (`which exiftool`, `ls node_modules`)
-and only reinstall what's missing — don't blindly reinstall every time.
+The font is bundled (`fonts/nsjp-var/`: Google Fonts variable Noto Sans JP,
+SIL OFL 1.1), so no system fonts are needed. `exiftool` stamps the output
+PNG's EXIF/mtime to the card's date. Check what is present first
+(`which exiftool`, `ls node_modules`) and only install what's missing.
 
 ## Generating a card
 
@@ -77,55 +71,36 @@ and only reinstall what's missing — don't blindly reinstall every time.
 If anything fails partway (network error, WebSearch failure, render
 error), don't go silent — say what failed.
 
-## Design spec (measured, not guessed — read before changing anything)
+## Design spec — the reference PNGs are the spec
 
-This design was reverse-engineered by pixel-measuring 5 reference card
-screenshots on 2026-12-15, after an earlier rebuild-from-memory drifted
-visibly from the original. Treat these as load-bearing facts, not
-stylistic defaults to tweak freely:
+`reference/2026-12-11.png` … `2026-12-15.png` (Fri/Sat/Sun/Mon/Tue) are the
+user's own approved cards, and `reference/cases.json` has their exact
+quote/history text. After a container reset in Dec 2026 the design was
+rebuilt from memory and drifted badly (wrong font, colors, positions); the
+user was rightly upset. The current `template.html` was re-derived by
+pixel-measuring those references and now matches every element within
+±1–3 px at 1380 px width with identical colors.
 
-- Canvas: Playwright viewport **690×975 CSS px, deviceScaleFactor 2** →
-  final PNG **1380×1950**. This exact ratio and these exact final pixel
-  dimensions matched all 5 independently-provided references.
-- Colors (hex): background `#12151C` · ink/default text `#F4F2EC` · sub
-  (labels, "DECEMBER"-style caption, gray text) `#5C6273` · accent (gold)
-  `#F0B429` · Saturday `#5AA9F2` · Sunday & holiday `#F2665F` · divider
-  lines `#262A2F`. Subtle warm glow top-right only:
-  `radial-gradient(circle at 92% 2%, rgba(240,180,41,0.15), transparent 26%)`
-  — keep it subtle; a stronger version visibly washes out the top of the
-  card.
-- The quote line sits in a **fixed-height box** (90px) so a longer/shorter
-  quote never shifts anything below it.
-- The "2026 / 12月 / DECEMBER" row and the big day-number row share an
-  unusually large **left indent (160px)** — noticeably more than the 48px
-  side padding used by the stats row and history list. Confirmed across
-  all 5 references regardless of day/kanji content, so it's intentional.
-- The big day number + weekday kanji are **left-aligned as a group** (not
-  centered) — the left edge stayed constant across different digit/kanji
-  widths while the right edge varied with content.
-- Weekday kanji must be rendered **larger** than the day number
-  (`weekday-kanji` 142px vs `day-num` 163px in the 690-wide canvas)
-  because Noto Sans CJK glyphs fill much more of their em-box than Inter's
-  Latin digits do — matching font-size to font-size looks visibly
-  mismatched; match visual weight instead.
-- The small EN weekday caption (`TUE`/`WED`/etc.) and its underline bar
-  are **centered on the full card width**, not aligned to the big digit's
-  own bounding box.
-- EN weekday caption color: **gold by default**, blue on Saturday, red on
-  Sunday/holiday. The underline bar beneath it is **always gold**
-  regardless of day type — confirmed on both Saturday and Sunday
-  references, where only the kanji/caption changed color and the bar
-  didn't.
-- The day number itself is always ink-white; only the weekday kanji (and
-  the EN caption/holiday tag) take the sun/sat color.
-- Stats row: 4 equal columns with vertical divider lines, same 48px side
-  padding as the history list. Label is "週" (not "週番号"); the
-  days-remaining value is phrased "あと{N}日" (not just "{N}日").
-- History items: a divider line **between** items only — none above the
-  first item or below the last one.
+So: **never change `template.html` without running**
 
-If the user reports the design looks off, don't guess-and-check from
-memory — ask for a current reference screenshot and pixel-measure it the
-same way (crop regions, scan for ink-vs-background bands/columns, sample
-exact RGB at glyph centers) rather than eyeballing proportions, since
-eyeballing is what caused the drift in the first place.
+```bash
+python3 -I tools/compare_reference.py   # side-by-sides → /tmp/datecard-compare/
+```
+
+and looking at the side-by-sides. Mean diff should stay ≈2.3–2.6 per date
+with diff bands only at text edges. If a change makes any date worse, the
+change is wrong. Key facts that were previously gotten wrong:
+
+- Font is Noto Sans JP (variable) everywhere — not Inter, not Noto Sans CJK.
+  Day numerals weight 850, kanji 800, other bold text 700, history text 400.
+- Quote is *italic*, `#E3E1DD`, centered. Year is `#C98A3A` (not white),
+  month `#F0B429`, "DECEMBER" `#5C6273`, history text `#DDDCD7`.
+- Row 1 (year / 月 / EN month) and row 2 (day + kanji) are each **centered**
+  on the card. The EN weekday caption is **left-aligned under the kanji**.
+- Day digits are always white; only the kanji + EN caption turn blue (Sat
+  `#5AA9F2`) or red (Sun/holiday `#F2665F`). The gold bar never changes.
+- Background is a 164° gradient `#232A38→#12151C` with a gold radial glow
+  in the top-right, card radius 44px, 1.5px `#262A2F` divider lines.
+
+Full numeric spec: `scripts/README.md` (same as the repo's
+`daily-calendar/README.md`) and the CSS in `template.html`.

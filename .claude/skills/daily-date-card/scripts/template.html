@@ -2,233 +2,133 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<link rel="stylesheet" href="fonts/nsjp-var/nsjp.css">
 <style>
   :root {
-    --bg: #12151C;
-    --card-bg: #12151C;
+    --page: #0E1117;
     --ink: #F4F2EC;
+    --quote: #E3E1DD;
+    --hist: #DDDCD7;
     --sub: #5C6273;
     --accent: #F0B429;
+    --year: #C98A3A;
     --sat-color: #5AA9F2;
     --sun-color: #F2665F;
     --line: #262A2F;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: var(--bg); }
+  html, body { background: var(--page); }
   body {
-    font-family: "Noto Sans CJK JP", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-family: "NSJP", "Noto Sans CJK JP", sans-serif;
     width: 690px;
     height: 975px;
+    -webkit-font-smoothing: antialiased;
   }
   .stage {
     width: 690px;
     height: 975px;
-    background:
-      radial-gradient(circle at 92% 2%, rgba(240, 180, 41, 0.15), transparent 26%),
-      var(--card-bg);
-    color: var(--ink);
-    border-radius: 56px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     position: relative;
+    background: linear-gradient(180deg, #0E1016 0%, #090B0E 100%);
+  }
+  .card {
+    position: absolute;
+    left: 0; right: 0; top: 1.5px; bottom: 1.5px;
+    border-radius: 44px;
     overflow: hidden;
+    color: var(--ink);
+    background:
+      radial-gradient(circle 210px at 640px 33.5px, rgba(240,180,41,0.22) 0%, rgba(240,180,41,0) 100%),
+      linear-gradient(164deg, #232A38 0%, #12151C 63%, #12151C 100%);
   }
-  .quote-area {
-    width: 100%;
-    height: 90px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    margin-top: 87px;
-    padding: 0 60px;
-  }
+  .abs { position: absolute; left: 0; right: 0; }
+
+  /* quote */
+  .quote { top: 118.5px; text-align: center; padding: 0 50px; }
   .quote-text {
-    font-size: 23px;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.5;
+    font-size: 20.1px; font-weight: 500; font-style: italic;
+    color: var(--quote); line-height: 1.4; letter-spacing: 0px;
   }
-  .quote-author {
-    font-size: 14px;
-    color: var(--sub);
-    margin-top: 6px;
+  .quote-author { font-size: 14px; color: var(--sub); margin-top: 6px; font-weight: 500; }
+
+  /* row 1: year / month / EN month */
+  .ym { top: 256px; display: flex; justify-content: center; align-items: baseline; line-height: 1; }
+  .ym-year { font-size: 28px; font-weight: 700; color: var(--year); letter-spacing: 2.1px; }
+  .ym-month { font-size: 55.6px; font-weight: 800; color: var(--accent); margin-left: 14.5px; }
+  .ym-en { font-size: 18.3px; font-weight: 700; color: var(--sub); letter-spacing: 5.6px; margin-left: 16.5px; margin-right: 0px; }
+
+  /* row 2: day + weekday */
+  .dayrow { top: 317.25px; display: flex; justify-content: center; align-items: baseline; line-height: 1; }
+  .day-num { font-size: 191.6px; font-weight: 850; letter-spacing: -5.25px; }
+  .wk { position: relative; display: inline-block; margin-left: 6px; }
+  .wk-kanji { font-size: 168px; font-weight: 800; display: block; position: relative; top: -0.25px; line-height: 1; }
+  .wk-en { line-height: 1;
+    position: absolute; left: 2px; top: 186.25px;
+    font-size: 15px; font-weight: 700; letter-spacing: 3.3px;
+    color: var(--accent); white-space: nowrap; text-transform: uppercase;
   }
-  .hero {
-    width: 100%;
-    padding-left: 160px;
-    margin-top: 69px;
-  }
-  .ym-row {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .ym-year {
-    font-family: "Inter", sans-serif;
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: 1px;
-  }
-  .ym-month {
-    font-family: "Noto Sans CJK JP", sans-serif;
-    font-size: 56px;
-    font-weight: 900;
-    color: var(--accent);
-  }
-  .ym-month-en {
-    font-family: "Inter", sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--sub);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-left: 4px;
-  }
-  .day-row {
-    display: flex;
-    align-items: flex-end;
-    margin-top: 21px;
-  }
-  .day-num {
-    font-family: "Inter", sans-serif;
-    font-size: 163px;
-    font-weight: 900;
-    line-height: 0.85;
-    letter-spacing: -2px;
-  }
-  .weekday-kanji {
-    font-family: "Noto Sans CJK JP", sans-serif;
-    font-size: 142px;
-    font-weight: 900;
-    line-height: 0.85;
-    margin-left: 14px;
-  }
-  .weekday-en {
-    width: 100%;
-    text-align: center;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    margin-top: 14px;
-    color: var(--accent);
-  }
-  .underline-bar {
-    width: 82px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--accent);
-    margin: 12px auto 0 auto;
-  }
+  .bar { top: 556.5px; left: 50%; right: auto; width: 84px; height: 6px; margin-left: -42px; border-radius: 3px; background: var(--accent); }
+  .holiday-tag { position: absolute; left: 0; right: 0; top: 575px; text-align: center; font-size: 16px; font-weight: 700; color: var(--sun-color); line-height: 1; }
+
   .ink { color: var(--ink); }
   .sat { color: var(--sat-color); }
-  .sun { color: var(--sun-color); }
-  .holiday { color: var(--sun-color); }
-  .holiday-tag {
-    width: 100%;
-    text-align: center;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--sun-color);
-    margin-top: 12px;
-  }
+  .sun, .holiday { color: var(--sun-color); }
+
+  /* stats */
   .stats {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 20px 48px;
-    margin-top: 40px;
+    top: 598.5px; left: 48px; right: 48px; height: 103.5px;
+    box-shadow: inset 0 1.5px 0 var(--line), inset 0 -1.5px 0 var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr);
   }
-  .stat {
-    text-align: center;
-    border-left: 1px solid var(--line);
-  }
-  .stat:first-child {
-    border-left: none;
-  }
+  .stat { box-shadow: inset 1.5px 0 0 var(--line); text-align: center; position: relative; }
+  .stat:first-child { box-shadow: none; }
   .stat-label {
-    font-size: 15px;
-    color: var(--sub);
-    letter-spacing: 1px;
-    margin-bottom: 10px;
+    position: absolute; left: 0; right: 0; top: 23px;
+    font-size: 15px; font-weight: 700; color: var(--sub); letter-spacing: 1px; line-height: 1;
+    padding-left: 1px;
   }
   .stat-value {
-    font-family: "Noto Sans CJK JP", "Inter", sans-serif;
-    font-size: 23px;
-    font-weight: 900;
-    color: var(--ink);
+    position: absolute; left: 0; right: 0; top: 55.75px;
+    font-size: 23px; font-weight: 700; color: var(--ink); line-height: 1;
   }
-  .stat-value.accent {
-    color: var(--accent);
-  }
-  .history {
-    width: 100%;
-    padding: 0 48px;
-    margin-top: 34px;
-  }
-  .history-title {
-    font-size: 16px;
-    color: var(--sub);
-    letter-spacing: 4px;
-    margin-bottom: 10px;
-  }
+  .stat-value.accent { color: var(--accent); }
+
+  /* history */
+  .history { top: 733.5px; left: 48px; right: 48px; }
+  .history-title { font-size: 16.5px; font-weight: 700; color: var(--sub); letter-spacing: 3.8px; line-height: 1; margin-bottom: 7.5px; }
   .history-item {
-    display: flex;
-    gap: 18px;
-    padding: 19px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 18px;
-    line-height: 1.5;
+    display: flex; align-items: baseline;
+    padding: 16.75px 0 calc(16.75px + 1.5px); box-shadow: inset 0 -1.5px 0 var(--line);
+    font-size: 19.9px; font-weight: 400; color: var(--hist); line-height: 30px;
   }
-  .history-item:last-child {
-    border-bottom: none;
-  }
-  .history-year {
-    font-family: "Inter", sans-serif;
-    font-size: 19px;
-    font-weight: 900;
-    color: var(--accent);
-    min-width: 54px;
-    flex-shrink: 0;
-  }
+  .history-item:last-child { box-shadow: none; }
+  .history-year { font-size: 20.5px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); width: 90px; flex-shrink: 0; }
 </style>
 </head>
 <body>
   <div class="stage">
-    <div class="quote-area">
-      <div class="quote-text">{{QUOTE_TEXT}}</div>
-      {{QUOTE_AUTHOR_HTML}}
-    </div>
-    <div class="hero">
-      <div class="ym-row">
-        <div class="ym-year">{{YEAR}}</div>
-        <div class="ym-month">{{MONTH}}月</div>
-        <div class="ym-month-en">{{MONTH_EN}}</div>
+    <div class="card">
+      <div class="abs quote">
+        <div class="quote-text">{{QUOTE_TEXT}}</div>
+        {{QUOTE_AUTHOR_HTML}}
       </div>
-      <div class="day-row">
-        <div class="day-num {{WEEKDAY_CLASS_OR_INK}}">{{DAY}}</div>
-        <div class="weekday-kanji {{WEEKDAY_CLASS_OR_INK}}">{{WEEKDAY_JP}}</div>
+      <div class="abs ym">
+        <span class="ym-year">{{YEAR}}</span><span class="ym-month">{{MONTH}}月</span><span class="ym-en">{{MONTH_EN}}</span>
       </div>
-    </div>
-    <div class="weekday-en {{WEEKDAY_EN_CLASS}}">{{WEEKDAY_EN}}</div>
-    <div class="underline-bar"></div>
-    {{HOLIDAY_TAG}}
-    <div class="stats">
-      <div class="stat"><div class="stat-label">週</div><div class="stat-value">第{{WEEK_NO}}週</div></div>
-      <div class="stat"><div class="stat-label">今年残り</div><div class="stat-value">あと{{DAYS_LEFT}}日</div></div>
-      <div class="stat"><div class="stat-label">節気</div><div class="stat-value">{{SEKKI}}</div></div>
-      <div class="stat"><div class="stat-label">六曜</div><div class="stat-value accent">{{ROKUYO}}</div></div>
-    </div>
-    <div class="history">
-      <div class="history-title">今日の出来事</div>
-      {{HISTORY_ITEMS}}
+      <div class="abs dayrow">
+        <span class="day-num ink">{{DAY}}</span><span class="wk"><span class="wk-kanji {{WEEKDAY_CLASS_OR_INK}}">{{WEEKDAY_JP}}</span><span class="wk-en {{WEEKDAY_EN_CLASS}}">{{WEEKDAY_EN}}</span></span>
+      </div>
+      <div class="abs bar"></div>
+      {{HOLIDAY_TAG}}
+      <div class="abs stats">
+        <div class="stat"><div class="stat-label">週</div><div class="stat-value">第{{WEEK_NO}}週</div></div>
+        <div class="stat"><div class="stat-label">今年残り</div><div class="stat-value">あと{{DAYS_LEFT}}日</div></div>
+        <div class="stat"><div class="stat-label">節気</div><div class="stat-value">{{SEKKI}}</div></div>
+        <div class="stat"><div class="stat-label">六曜</div><div class="stat-value accent">{{ROKUYO}}</div></div>
+      </div>
+      <div class="abs history">
+        <div class="history-title">今日の出来事</div>
+        {{HISTORY_ITEMS}}
+      </div>
     </div>
   </div>
 </body>

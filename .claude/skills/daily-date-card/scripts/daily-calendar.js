@@ -184,6 +184,7 @@ function main() {
     }
     const page = await browser.newPage({ viewport: { width: 690, height: 975 }, deviceScaleFactor: 2 });
     await page.goto('file://' + renderedPath);
+    await page.evaluate(() => document.fonts.ready);
     const stage = await page.$('.stage');
     const outFullPath = path.isAbsolute(outPath) ? outPath : path.join(process.cwd(), outPath);
     await stage.screenshot({ path: outFullPath });
