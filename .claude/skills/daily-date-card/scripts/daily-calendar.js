@@ -185,6 +185,11 @@ function main() {
     const page = await browser.newPage({ viewport: { width: 690, height: 975 }, deviceScaleFactor: 2 });
     await page.goto('file://' + renderedPath);
     await page.evaluate(() => document.fonts.ready);
+    const wrapped = await page.evaluate(() => [...document.querySelectorAll('.history-item span:last-child')]
+      .filter(e => e.getClientRects().length > 1 || e.getBoundingClientRect().height > 40).map(e => e.textContent));
+    if (wrapped.length) console.warn('WARNING: history text wraps to 2 lines (shorten to ~24 full-width chars): ' + wrapped.join(' / '));
+    const quoteH = await page.evaluate(() => document.querySelector('.quote-text').getBoundingClientRect().height);
+    if (quoteH > 40) console.warn('WARNING: quote wraps to 2 lines (shorten to ~28 full-width chars)');
     const stage = await page.$('.stage');
     const outFullPath = path.isAbsolute(outPath) ? outPath : path.join(process.cwd(), outPath);
     await stage.screenshot({ path: outFullPath });
