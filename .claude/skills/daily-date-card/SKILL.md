@@ -34,6 +34,14 @@ SIL OFL 1.1), so no system fonts are needed. `exiftool` stamps the output
 PNG's EXIF/mtime to the card's date. Check what is present first
 (`which exiftool`, `ls node_modules`) and only install what's missing.
 
+## Operating rules and content log
+
+`scripts/SESSION_DEFINITIONS.md` records every rule the user has settled
+(04:30 timestamp kept on purpose, one-line facts/quote, no repeats, caption
+wording, Japanese replies), the exact scheduled-task prompt, and the log of
+quotes/facts already used. Read it before generating, and append the day's
+quote and facts to its log afterwards.
+
 ## Generating a card
 
 1. Figure out the correct date. Always derive "today" in **JST**, never
