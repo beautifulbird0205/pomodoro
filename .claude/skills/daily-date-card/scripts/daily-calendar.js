@@ -66,6 +66,16 @@ function currentSekki(m, d) {
   return result;
 }
 
+// 和暦 (era name + year) for the small label above the western year.
+function wareki(y, m, d) {
+  const n = y * 10000 + m * 100 + d;
+  const eras = [[20190501, 2019, '令和'], [19890108, 1989, '平成'], [19261225, 1926, '昭和']];
+  for (const [start, base, name] of eras) {
+    if (n >= start) { const k = y - base + 1; return `${name}${k === 1 ? '元' : k}年`; }
+  }
+  return '';
+}
+
 function jpHolidayName(y, m, d) {
   const start = new Date(y, m - 1, d);
   const end = new Date(y, m - 1, d);
@@ -155,6 +165,7 @@ function main() {
 
   html = html
     .replace(/{{YEAR}}/g, String(y))
+    .replace(/{{WAREKI}}/g, wareki(y, m, d))
     .replace(/{{MONTH_EN}}/g, MONTH_EN[m - 1])
     .replace(/{{MONTH}}/g, String(m))
     .replace(/{{DAY}}/g, String(d))

@@ -70,6 +70,10 @@ inside `.card`, so positions do not drift with content.
 - Row 1 (centered as a group, baseline-aligned): year 28px/815 `#C98A3A`
   letter-spacing 2.1px; month 55.6px/800 `#F0B429` (margin-left 14.5px);
   EN month 18.3px/800 `#5C6273` letter-spacing 5.6px (margin-left 16.5px).
+  Japanese era label (e.g. 令和9年, added 2027-01-01 at the user's request):
+  13px/700 `#C98A3A` letter-spacing 1.5px, absolutely positioned and centered
+  just above the year (margin-bottom 4px), so nothing else moves. This is the
+  one intended difference from `reference/` (diff band ~y528–556 device px).
 - Row 2 (centered as a group): day number 191.6px/850 `#F4F2EC`,
   letter-spacing −5.25px, **always ink-white**; weekday kanji 168px/800
   (ink; Sat `#5AA9F2`; Sun/holiday `#F2665F`), margin-left 6px.

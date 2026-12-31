@@ -53,6 +53,9 @@
   /* row 1: year / month / EN month */
   .ym { top: 256px; display: flex; justify-content: center; align-items: baseline; line-height: 1; }
   .ym-year { font-size: 28px; font-weight: 815; color: var(--year); letter-spacing: 2.1px; }
+  /* 和暦: small, centered above the western year; absolute so row 1 layout is unchanged */
+  .ym-year { position: relative; }
+  .ym-wareki { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 4px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--year); white-space: nowrap; line-height: 1; }
   .ym-month { font-size: 55.6px; font-weight: 800; color: var(--accent); margin-left: 14.5px; }
   .ym-en { font-size: 18.3px; font-weight: 800; color: var(--sub); letter-spacing: 5.6px; margin-left: 16.5px; margin-right: 0px; }
 
@@ -112,7 +115,7 @@
         {{QUOTE_AUTHOR_HTML}}
       </div>
       <div class="abs ym">
-        <span class="ym-year">{{YEAR}}</span><span class="ym-month">{{MONTH}}月</span><span class="ym-en">{{MONTH_EN}}</span>
+        <span class="ym-year">{{YEAR}}<span class="ym-wareki">{{WAREKI}}</span></span><span class="ym-month">{{MONTH}}月</span><span class="ym-en">{{MONTH_EN}}</span>
       </div>
       <div class="abs dayrow">
         <span class="day-num ink">{{DAY}}</span><span class="wk"><span class="wk-kanji {{WEEKDAY_CLASS_OR_INK}}">{{WEEKDAY_JP}}</span><span class="wk-en {{WEEKDAY_EN_CLASS}}">{{WEEKDAY_EN}}</span></span>
