@@ -60,7 +60,15 @@ If a change makes any date worse, it is wrong — the references win.
 All numbers are CSS px (final PNG = ×2). Everything is absolutely positioned
 inside `.card`, so positions do not drift with content.
 
-- Canvas 690×975, DSF 2 → 1380×1950. Page behind the card:
+- **Default output since 2027-01-02 is the `phone` layout**: one 690×1495
+  canvas (DSF 2 → 1380×2990, iPhone 19.5:9) used both as the Photos title card
+  and as the lock-screen wallpaper. The card below is drawn unchanged at
+  `scale(0.92)` (top 342px, centered) with no radius/edge; its background
+  (164° gradient + glow at 640px/33.5px) fills the whole canvas so no border
+  shows. Content spans ~29.6%–81.3% of the height → clear of the iOS clock and
+  the flashlight/camera buttons even with ~1.1× perspective zoom.
+  `CARD_LAYOUT=classic` renders the original card below (the tools use it).
+- Classic canvas 690×975, DSF 2 → 1380×1950. Page behind the card:
   `linear-gradient(180deg,#0E1016,#090B0E)`. Card: inset 1.5px top/bottom,
   full width, radius 44px, background
   `linear-gradient(164deg,#232A38 0%,#12151C 63%)` plus gold glow

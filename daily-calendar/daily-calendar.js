@@ -182,6 +182,10 @@ function main() {
     .replace(/{{ROKUYO}}/g, rk)
     .replace('{{HISTORY_ITEMS}}', historyHtml);
 
+  // 'phone' (default): one tall image for Photos + lock screen. 'classic': original 690x975 card (reference checks).
+  const layout = process.env.CARD_LAYOUT === 'classic' ? 'classic' : 'phone';
+  html = html.replace(/{{LAYOUT}}/g, layout);
+
   const renderedPath = path.join(__dirname, 'rendered.html');
   fs.writeFileSync(renderedPath, html, 'utf8');
 
@@ -193,7 +197,7 @@ function main() {
     } catch (e) {
       browser = await chromium.launch({ headless: true });
     }
-    const page = await browser.newPage({ viewport: { width: 690, height: 975 }, deviceScaleFactor: 2 });
+    const page = await browser.newPage({ viewport: { width: 690, height: layout === 'classic' ? 975 : 1495 }, deviceScaleFactor: 2 });
     await page.goto('file://' + renderedPath);
     await page.evaluate(() => document.fonts.ready);
     const wrapped = await page.evaluate(() => [...document.querySelectorAll('.history-item span:last-child')]

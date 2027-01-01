@@ -28,7 +28,7 @@ try:
         json.dump([{"year": y, "text": t} for y, t in c['h']], open(os.path.join(HERE, 'history.json'), 'w'), ensure_ascii=False)
         new = os.path.join(OUT, f'new_{date}.png')
         subprocess.run(['node', 'daily-calendar.js', 'history.json', new], cwd=HERE, check=True,
-                       env=dict(os.environ, TARGET_DATE=date), capture_output=True)
+                       env=dict(os.environ, TARGET_DATE=date, CARD_LAYOUT='classic'), capture_output=True)
         a = Image.open(os.path.join(HERE, 'reference', f'{date}.png')).convert('RGB')
         b = Image.open(new).convert('RGB')
         d = ImageChops.difference(a, b).convert('L')

@@ -105,9 +105,29 @@
   }
   .history-item:last-child { box-shadow: none; }
   .history-year { font-size: 20.5px; font-weight: 740; letter-spacing: 0.5px; color: var(--accent); width: 90px; flex-shrink: 0; }
+
+  /* ---- phone layout (default since 2027-01-02) ----
+     One image that is both the Photos title card and the iPhone lock-screen
+     wallpaper: 690x1495 CSS (1380x2990 PNG, ~iPhone 19.5:9). The card design
+     above is unchanged, drawn at 92% with no card edge: the card background
+     fills the whole image, so no border shows on the lock screen. Content sits
+     between ~29.6% and ~81.3% of the height, clear of the clock and the
+     flashlight/camera buttons even with iOS perspective zoom (~1.1x).
+     CARD_LAYOUT=classic renders the original 690x975 card (used by tools/). */
+  body.phone, body.phone .stage { height: 1495px; }
+  body.phone .stage {
+    background:
+      radial-gradient(circle 210px at 640px 33.5px, rgba(240,180,41,0.22) 0%, rgba(240,180,41,0) 100%),
+      linear-gradient(164deg, #232A38 0%, #12151C 63%, #12151C 100%);
+  }
+  body.phone .card {
+    top: 342px; bottom: auto; height: 972px;
+    background: none; border-radius: 0; overflow: visible;
+    transform: scale(0.92); transform-origin: 50% 0;
+  }
 </style>
 </head>
-<body>
+<body class="{{LAYOUT}}">
   <div class="stage">
     <div class="card">
       <div class="abs quote">

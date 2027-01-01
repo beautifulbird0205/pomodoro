@@ -12,6 +12,13 @@ sekki solar term, 六曜), Japanese public holiday detection, and 3 "today
 in history" facts. The card gets saved to the user's iPhone Photos as a
 visual separator between batches of food/restaurant photos.
 
+Since 2027-01-02 the same single image is also the user's iPhone lock-screen
+wallpaper: the default `phone` layout is 1380×2990 (19.5:9), the card design
+at 92% with no card edge (its background fills the whole image), placed clear
+of the lock-screen clock and buttons. Do not make a separate wallpaper image —
+the user asked for one image that serves both. `CARD_LAYOUT=classic` renders
+the original 1380×1950 card, which `tools/compare_reference.py` uses.
+
 This skill is self-contained — `scripts/` bundles the generator
 (`daily-calendar.js`, `template.html`, `package.json`) so it works in any
 session/environment, without needing any particular git repo checked out.
