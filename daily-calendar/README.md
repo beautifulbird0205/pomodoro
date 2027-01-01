@@ -63,7 +63,9 @@ inside `.card`, so positions do not drift with content.
 - **Default output since 2027-01-02 is the `phone` layout**: one 690×1495
   canvas (DSF 2 → 1380×2990, iPhone 19.5:9) used both as the Photos title card
   and as the lock-screen wallpaper. The card below is drawn unchanged at
-  `scale(0.92)` (top 342px, centered) with no radius/edge; its background
+  `scale(0.9)` (top 317.8px, centered) with no radius/edge; the date block
+  (.ym/.dayrow/.bar/.holiday-tag) is further `scale(1.3)` about card-y 238 and
+  lifted 45px, stats/history moved down 61px (user asked for a bigger date); its background
   (164° gradient + glow at 640px/33.5px) fills the whole canvas so no border
   shows. Content spans ~29.6%–81.3% of the height → clear of the iOS clock and
   the flashlight/camera buttons even with ~1.1× perspective zoom.
